@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.12-slim-bookworm
 
 WORKDIR /app
 
@@ -9,7 +9,7 @@ COPY requirements.txt .
 
 RUN pip install --upgrade pip \
     && pip install -r requirements.txt \
-    && playwright install --with-deps chromium
+    && (playwright install --with-deps chromium || echo "WARNING: Playwright chromium install failed — enrichment will still work via Apify/Google fallback, but the direct-scrape path will be unavailable.")
 
 COPY . .
 
